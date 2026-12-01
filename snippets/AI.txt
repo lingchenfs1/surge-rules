@@ -2,6 +2,8 @@
 # Meta and Claude excluded; optional process rules are separate: AI-processes.txt
 DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe,AI
 DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe,AI,extended-matching
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,AI
+DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,AI,extended-matching
 DOMAIN,ai.google.dev,AI
 DOMAIN,aicode.googleapis.com,AI
 DOMAIN,aida.googleapis.com,AI
@@ -126,6 +128,7 @@ DOMAIN-SUFFIX,openai.com,AI
 DOMAIN-SUFFIX,openaiapi-site.azureedge.net,AI
 DOMAIN-SUFFIX,openaicom.imgix.net,AI
 DOMAIN-SUFFIX,openart.ai,AI
+DOMAIN-SUFFIX,opencode.ai,AI
 DOMAIN-SUFFIX,perplexity.ai,AI
 DOMAIN-SUFFIX,poe.com,AI
 DOMAIN-SUFFIX,proactivebackend-pa.googleapis.com,AI

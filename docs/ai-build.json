@@ -1,5 +1,5 @@
 {
-  "rule_count": 143,
+  "rule_count": 146,
   "excluded_meta": [
     "DOMAIN-SUFFIX,meta.ai"
   ],
@@ -24,11 +24,23 @@
     {
       "rule": "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe",
       "sources": [
-        "https://ruleset.skk.moe/List/non_ip/ai.conf"
+        "retained from previous publication"
       ]
     },
     {
       "rule": "DOMAIN,7h15.ru1353t.1s.m4d3.by.5ukk4w.skk.moe,extended-matching",
+      "sources": [
+        "retained from previous publication"
+      ]
+    },
+    {
+      "rule": "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
+      "sources": [
+        "https://ruleset.skk.moe/List/non_ip/ai.conf"
+      ]
+    },
+    {
+      "rule": "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,extended-matching",
       "sources": [
         "https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf"
       ]
@@ -870,6 +882,12 @@
     },
     {
       "rule": "DOMAIN-SUFFIX,openart.ai",
+      "sources": [
+        "https://ruleset.skk.moe/List/non_ip/ai.conf"
+      ]
+    },
+    {
+      "rule": "DOMAIN-SUFFIX,opencode.ai",
       "sources": [
         "https://ruleset.skk.moe/List/non_ip/ai.conf"
       ]

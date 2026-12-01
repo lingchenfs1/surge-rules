@@ -4,8 +4,8 @@
     {
       "id": 0,
       "url": "https://ruleset.skk.moe/List/non_ip/ai.conf",
-      "lines": 60,
-      "sha256": "407f909cbe02d5ae7061ddf182ac1c6441a3a2c19c1273774fea44984279d935",
+      "lines": 61,
+      "sha256": "235c63db85c703a8d9ba0296d0cdd25a6d9cec536a28205d1e10d4f30d2fd8f9",
       "file": "00.list",
       "extended_matching": false
     },
@@ -13,7 +13,7 @@
       "id": 1,
       "url": "https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf",
       "lines": 6,
-      "sha256": "728d4a842e4507e042b929ed599b9a9a3de4e89ba4a29438594470dd40c1a5f8",
+      "sha256": "2fc8b47e9504682238dd197e4f99ad8aef6b1182e450febe991c4c9d527bff03",
       "file": "01.list",
       "extended_matching": true
     },
