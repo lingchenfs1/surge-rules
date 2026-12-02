@@ -6,7 +6,7 @@
       "name": "metacubex-meta",
       "family": "geosite",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/meta.list",
-      "sha256": "9bee09327f1c26c26f137f102ed3d976ae31b3fd5e76a3a2196ba234dd9e2f0e",
+      "sha256": "7bae88a1341155c2af9d977c8197b13a74313d85406097afce6d54c4d14b5fb0",
       "domain_rules": 556
     },
     {
@@ -55,8 +55,8 @@
       "name": "v2fly-meta",
       "family": "geosite",
       "url": "https://raw.githubusercontent.com/v2fly/domain-list-community/master/data/meta",
-      "sha256": "25c56292d974a3ac32aff3c187c0a32d84de351ad5d9ca02342cb10c7e152df8",
-      "domain_rules": 7
+      "sha256": "03c99a3a1f549d15593d0abf7b418a13a48513c8e37702997212da37781aa3f3",
+      "domain_rules": 2
     },
     {
       "name": "v2fly-facebook",
