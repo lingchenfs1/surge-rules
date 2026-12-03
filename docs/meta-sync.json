@@ -1,13 +1,21 @@
 {
   "rule_count": 117,
-  "pending": [],
+  "pending": [
+    {
+      "rule": "DOMAIN-SUFFIX,vibes.ai",
+      "families": [
+        "geosite"
+      ],
+      "reason": "Needs a second source family"
+    }
+  ],
   "sources": [
     {
       "name": "metacubex-meta",
       "family": "geosite",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/meta.list",
-      "sha256": "7bae88a1341155c2af9d977c8197b13a74313d85406097afce6d54c4d14b5fb0",
-      "domain_rules": 556
+      "sha256": "97b1caf80265debf13b76fd7b78082a607339b8f80667c05ab864fb2c30cca76",
+      "domain_rules": 557
     },
     {
       "name": "g94-rayban",
