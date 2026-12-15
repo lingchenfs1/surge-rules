@@ -14,7 +14,7 @@
       "name": "metacubex-meta",
       "family": "geosite",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/meta.list",
-      "sha256": "98c146f56df2804ab48fbd0ca9dec37e8b5c4eb2a79ecf85aaa852b023b3366a",
+      "sha256": "bd5935e0c1b1e270074b37f7dc2e5c0cbe14bcae003b91f7d3b55ac866956e3d",
       "domain_rules": 557
     },
     {
@@ -28,8 +28,8 @@
       "name": "lm-facebook",
       "family": "lm",
       "url": "https://raw.githubusercontent.com/LM-Firefly/Rules/master/PROXY/Facebook.list",
-      "sha256": "7c00cf951bb0f68b1f466e7a5a61e90c332ba504ae9d770d57f27fb5887c4edb",
-      "domain_rules": 545
+      "sha256": "ec82dbaaf039d2508019f2b9fd492d2e63fbc7528ef84f713a077e809004527b",
+      "domain_rules": 549
     },
     {
       "name": "blackmatrix7-Facebook",
