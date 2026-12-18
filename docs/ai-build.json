@@ -36,13 +36,13 @@
     {
       "rule": "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe",
       "sources": [
-        "https://ruleset.skk.moe/List/non_ip/ai.conf"
+        "retained from previous publication"
       ]
     },
     {
       "rule": "DOMAIN,7h15.rul353t.1s.m4d3.by.sukk4w.skk.moe,extended-matching",
       "sources": [
-        "https://ruleset.skk.moe/List/non_ip/apple_intelligence.conf"
+        "retained from previous publication"
       ]
     },
     {
