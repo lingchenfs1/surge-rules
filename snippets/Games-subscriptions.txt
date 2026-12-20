@@ -1,0 +1,9 @@
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GameDirect.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/SteamDownload.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/NintendoDownload.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Steam.list,Steam,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Nintendo.list,"🎮 UDP",extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Xbox.list,Xbox,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/PlayStation.list,Playstation,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GeForceNow.list,"🎮 UDP",extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GamePlatforms.list,"🎮 UDP",extended-matching

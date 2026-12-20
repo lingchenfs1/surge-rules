@@ -9,6 +9,33 @@
 | [Meta](rules/Meta.list) | Facebook、Instagram、Threads、WhatsApp、Messenger、Meta AI/Muse、Quest/Oculus，以及相关品牌、开发者和历史兼容域名 | 见[同步报告](docs/meta-sync.json) | 自动检查 |
 | [Claude](rules/Claude.list) | Claude/Anthropic 专属服务；[共享依赖](rules/Claude-Shared.list)单独可选 | 见[同步报告](docs/claude-sync.json) | 自动检查 |
 | [AI](rules/AI.list) | OpenAI、Gemini、GitHub Copilot、Cursor、Kiro、Windsurf、Apple Intelligence 等；排除 Meta 和 Claude 专属条目 | 见[同步报告](docs/ai-build.json) | 自动检查 |
+| [GameDirect](rules/GameDirect.list) | 国服、Steam 国内 CDN 和 NVIDIA 驱动下载 | 28 | 手动复核 |
+| [SteamDownload](rules/SteamDownload.list) | Steam 内容分发和部分更新 | 4 | 手动复核 |
+| [NintendoDownload](rules/NintendoDownload.list) | 任天堂指定 CDN 主机（可选） | 1 | 手动复核 |
+| [Steam](rules/Steam.list) | Steam 登录、商店、社区和 Valve 服务 | 23 | 手动复核 |
+| [Nintendo](rules/Nintendo.list) | Nintendo 账号、商店及网络服务 | 10 | 手动复核 |
+| [Xbox](rules/Xbox.list) | Xbox、Game Pass 和 Minecraft | 13 | 手动复核 |
+| [PlayStation](rules/PlayStation.list) | PlayStation 商店及 PSN | 4 | 手动复核 |
+| [GeForceNow](rules/GeForceNow.list) | GeForce NOW 和 NVIDIA GRID | 2 | 手动复核 |
+| [GamePlatforms](rules/GamePlatforms.list) | Epic、EA、Ubisoft、暴雪和 Riot | 41 | 手动复核 |
+
+## 游戏分流
+
+以下示例放在 `[Rule]` 内，按顺序匹配。先处理局域网直连，再放游戏规则，随后放整机代理、Microsoft、Global 和 FINAL。已有整机例外需要优先时请单独保留。替换策略名后使用，带空格的策略名保留引号。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GameDirect.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/SteamDownload.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/NintendoDownload.list,DIRECT,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Steam.list,Steam,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Nintendo.list,"🎮 UDP",extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Xbox.list,Xbox,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/PlayStation.list,Playstation,extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GeForceNow.list,"🎮 UDP",extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GamePlatforms.list,"🎮 UDP",extended-matching
+```
+
+[订阅配置](snippets/Games-subscriptions.txt)和[逐条粘贴版](snippets/Games.txt)二选一。下载默认直连，可分别换成下载策略。SteamDownload 包括境外 CDN，NintendoDownload 仅匹配一个主机。纯 IP 联机和 P2P 需要另行按设备或进程分流。详见[迁移步骤、验证示例及来源](docs/Games.md)。游戏规则由人工维护，未加入每日自动同步。
 
 ## 在 Surge 中使用
 

@@ -1,0 +1,5 @@
+# SteamDownload | See docs/Games.md
+DOMAIN-SUFFIX,steamcontent.com
+DOMAIN,steampipe.akamaized.net
+DOMAIN,steampipe-kr.akamaized.net
+DOMAIN,steampipe-partner.akamaized.net

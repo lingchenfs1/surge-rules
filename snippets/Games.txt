@@ -1,0 +1,143 @@
+# GameDirect
+DOMAIN-SUFFIX,csgo.com.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,csgo.wmsj.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,dota2.com.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,dota2.wmsj.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,wmsjsteam.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,client-update.queniuqe.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,dl.steam.clngaa.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,st.dl.bscstorage.net,DIRECT,extended-matching
+DOMAIN-SUFFIX,st.dl.eccdnx.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,st.dl.pinyuncloud.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,steampowered.com.8686c.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,steamstatic.com.8686c.com,DIRECT,extended-matching
+DOMAIN,alibaba.cdn.steampipe.steamcontent.com,DIRECT,extended-matching
+DOMAIN,lv.queniujq.cn,DIRECT,extended-matching
+DOMAIN,xz.pphimalayanrt.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,steamchina.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,gstore.val.manlaxy.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,xboxlive.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,nintendoswitch.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,nintendoswitch.com.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,leagueoflegends.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,lpl.com.cn,DIRECT,extended-matching
+DOMAIN-SUFFIX,mihoyo.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,miyoushe.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,mhystatic.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,bh3.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,bhsr.com,DIRECT,extended-matching
+DOMAIN-SUFFIX,download.nvidia.com,DIRECT,extended-matching
+
+# SteamDownload
+DOMAIN-SUFFIX,steamcontent.com,DIRECT,extended-matching
+DOMAIN,steampipe.akamaized.net,DIRECT,extended-matching
+DOMAIN,steampipe-kr.akamaized.net,DIRECT,extended-matching
+DOMAIN,steampipe-partner.akamaized.net,DIRECT,extended-matching
+
+# NintendoDownload
+DOMAIN,atum.hac.lp1.d4c.nintendo.net,DIRECT,extended-matching
+
+# Steam
+DOMAIN-SUFFIX,s.team,Steam,extended-matching
+DOMAIN-SUFFIX,steam.tv,Steam,extended-matching
+DOMAIN-SUFFIX,steam-chat.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamcommunity.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamconnecttest.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamdeck.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamgames.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamos.cloud,Steam,extended-matching
+DOMAIN-SUFFIX,steampowered.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamserver.net,Steam,extended-matching
+DOMAIN-SUFFIX,steamstatic.com,Steam,extended-matching
+DOMAIN-SUFFIX,steamusercontent.com,Steam,extended-matching
+DOMAIN-SUFFIX,valve.net,Steam,extended-matching
+DOMAIN-SUFFIX,valvesoftware.com,Steam,extended-matching
+DOMAIN-SUFFIX,dota2.com,Steam,extended-matching
+DOMAIN,steambroadcast.akamaized.net,Steam,extended-matching
+DOMAIN,steamcdn-a.akamaihd.net,Steam,extended-matching
+DOMAIN,steamcommunity-a.akamaihd.net,Steam,extended-matching
+DOMAIN,steammobile.akamaized.net,Steam,extended-matching
+DOMAIN,steamstore-a.akamaihd.net,Steam,extended-matching
+DOMAIN,steamusercontent-a.akamaihd.net,Steam,extended-matching
+DOMAIN,steamuserimages-a.akamaihd.net,Steam,extended-matching
+DOMAIN,steamvideo-a.akamaihd.net,Steam,extended-matching
+
+# Nintendo
+DOMAIN-SUFFIX,nintendo.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.co.jp,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.com.hk,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.tw,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.co.kr,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.co.uk,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendo.eu,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendoswitch.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nintendoswitch.net,"🎮 UDP",extended-matching
+
+# Xbox
+DOMAIN-SUFFIX,xbox.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxlive.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxservices.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxgamepass.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxgamestudios.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxplayanywhere.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xbox360.com,Xbox,extended-matching
+DOMAIN-SUFFIX,xboxone.com,Xbox,extended-matching
+DOMAIN-SUFFIX,gamepass.com,Xbox,extended-matching
+DOMAIN-SUFFIX,minecraft.net,Xbox,extended-matching
+DOMAIN-SUFFIX,minecraftservices.com,Xbox,extended-matching
+DOMAIN-SUFFIX,minecraft-services.net,Xbox,extended-matching
+DOMAIN-SUFFIX,mojang.com,Xbox,extended-matching
+
+# PlayStation
+DOMAIN-SUFFIX,playstation.com,Playstation,extended-matching
+DOMAIN-SUFFIX,playstation.net,Playstation,extended-matching
+DOMAIN-SUFFIX,playstationnetwork.com,Playstation,extended-matching
+DOMAIN-SUFFIX,sonyentertainmentnetwork.com,Playstation,extended-matching
+
+# GeForceNow
+DOMAIN-SUFFIX,geforcenow.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,nvidiagrid.net,"🎮 UDP",extended-matching
+
+# GamePlatforms
+DOMAIN-SUFFIX,epicgames.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,epicgames.dev,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,epicgamescdn.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,fortnite.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,easyanticheat.net,"🎮 UDP",extended-matching
+DOMAIN,egdownload.fastly-edge.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,ea.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,eaaccess.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,easports.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,origin.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,playapex.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,apexlegends.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,battlefield.com,"🎮 UDP",extended-matching
+DOMAIN,origin-a.akamaihd.net,"🎮 UDP",extended-matching
+DOMAIN,eaassets-a.akamaihd.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,ubi.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,ubisoft.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,ubisoftconnect.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,uplay.com,"🎮 UDP",extended-matching
+DOMAIN,ubisoft-uplay-savegames.s3.amazonaws.com,"🎮 UDP",extended-matching
+DOMAIN,ubisoft-orbit-savegames.s3.amazonaws.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,blizzard.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,battle.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,blz-contentstack.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,diablo.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,diablo3.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,diablo4.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,playhearthstone.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,playoverwatch.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,starcraft.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,starcraft2.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,worldofwarcraft.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,riotgames.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,riotgames.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,riotgames.io,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,riotcdn.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,riotcdn.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,leagueoflegends.com,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,leagueoflegends.net,"🎮 UDP",extended-matching
+DOMAIN-SUFFIX,playvalorant.com,"🎮 UDP",extended-matching
+DOMAIN,riotgamespatcher-a.akamaihd.net,"🎮 UDP",extended-matching
