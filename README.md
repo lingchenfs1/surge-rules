@@ -13,6 +13,7 @@
 | [SteamDownload](rules/SteamDownload.list) | Steam 内容分发和部分更新 | 4 | 手动复核 |
 | [NintendoDownload](rules/NintendoDownload.list) | 任天堂指定 CDN 主机（可选） | 1 | 手动复核 |
 | [Game](rules/Game.list) | 海外游戏平台、主机、国际服、游戏服务及模组 | 302 | 手动复核 |
+| [Microsoft](rules/Microsoft.list) | 微软账号、Microsoft 365、OneDrive、Azure、Windows 更新等 | 673 | 手动同步 |
 
 ## 游戏分流
 
@@ -28,6 +29,16 @@ RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Ga
 [订阅版](snippets/Games-subscriptions.txt)和[逐条版](snippets/Games.txt)二选一。原有六个代理列表保留旧地址，新条目只加入 Game。迁移时移除旧引用，保留三条直连例外。其他平台的下载可能随 Game 走代理。纯 IP 对局需要本地兜底。详见[平台范围、迁移和来源](docs/Games.md)。
 
 Game 保留 Xbox、Minecraft、Forza 等游戏服务。微软通用登录、Microsoft 365、OneDrive、Azure 和 Windows 更新交给后续规则处理。使用整机代理时请核对[微软服务的匹配顺序](docs/Games.md#微软服务的匹配顺序)。
+
+## Microsoft 分流
+
+使用现有的 `Microsoft` 策略组。在 `[Rule]` 中用下列一行替换原 Microsoft 订阅，放在已有直连例外、Game 和需要优先的 AI 规则之后，整机兜底及 Global 之前。
+
+```ini
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list,Microsoft,"update-interval=86400"
+```
+
+[Raw 订阅](https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list)与[逐条粘贴版](snippets/Microsoft.txt)二选一。保留上游 Xbox 等条目和 OneDrive 进程规则。客户端每天检查本仓库，仓库采用手动快照。详见[来源、优先级和许可](docs/Microsoft.md)。
 
 ## 在 Surge 中使用
 
