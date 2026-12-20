@@ -1,5 +1,9 @@
 # 变更记录
 
+## 2026-12-20 公开订阅
+
+- 保留原有订阅路径和更新计划。Meta、Claude、AI 每天自动检查，游戏与 Microsoft 仍按手动方式维护。
+
 ## 2026-12-20 Microsoft 分流
 
 - 同步 blackmatrix7 Microsoft 原始清单 673 条，提供逐条示例、来源版本、许可及 Game 优先顺序说明。
