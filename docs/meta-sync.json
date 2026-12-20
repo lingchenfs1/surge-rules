@@ -14,7 +14,7 @@
       "name": "metacubex-meta",
       "family": "geosite",
       "url": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/meta/geo/geosite/classical/meta.list",
-      "sha256": "97b1caf80265debf13b76fd7b78082a607339b8f80667c05ab864fb2c30cca76",
+      "sha256": "1bd91928b5ef06c6d9034319b8bb9ae18448747b30576f2b18d79da2ac585f6a",
       "domain_rules": 557
     },
     {
