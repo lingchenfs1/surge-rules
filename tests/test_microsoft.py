@@ -1,4 +1,5 @@
 import hashlib
+import json
 from pathlib import Path
 import unittest
 
@@ -16,8 +17,10 @@ class MicrosoftTest(unittest.TestCase):
         self.assertEqual(len(rules), len(set(rules)))
         self.assertEqual([row + ",Microsoft" for row in rules], entries("snippets/Microsoft.txt"))
         digest = hashlib.sha256((ROOT / "rules/Microsoft.list").read_bytes()).hexdigest()
-        self.assertIn(digest, (ROOT / "docs/Microsoft.md").read_text())
-        self.assertIn(f"| {len(rules)} | 手动同步", (ROOT / "README.md").read_text())
+        report = json.loads((ROOT / "docs/microsoft-sync.json").read_text())
+        self.assertEqual(digest, report["sha256"])
+        self.assertEqual(len(rules), report["rule_count"])
+        self.assertIn("docs/microsoft-sync.json", (ROOT / "README.md").read_text())
 
     def test_game_priority(self):
         def matches(group, host):

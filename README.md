@@ -14,8 +14,8 @@
 | [GameDirect](rules/GameDirect.list) | 国服、Steam 国内 CDN 和 NVIDIA 驱动下载 | 28 | 手动复核 |
 | [SteamDownload](rules/SteamDownload.list) | Steam 内容分发和部分更新 | 4 | 手动复核 |
 | [NintendoDownload](rules/NintendoDownload.list) | 任天堂指定 CDN 主机（可选） | 1 | 手动复核 |
-| [Game](rules/Game.list) | 海外游戏平台、主机、国际服、游戏服务及模组 | 302 | 手动复核 |
-| [Microsoft](rules/Microsoft.list) | 微软账号、Microsoft 365、OneDrive、Azure、Windows 更新等 | 673 | 手动同步 |
+| [Game](rules/Game.list) | 海外游戏平台、主机、国际服、游戏服务及模组 | 见[同步报告](docs/game-sync.json) | 自动增补 |
+| [Microsoft](rules/Microsoft.list) | 微软账号、Microsoft 365、OneDrive、Azure、Windows 更新等 | 见[同步报告](docs/microsoft-sync.json) | 自动同步 |
 
 ## 游戏分流
 
@@ -40,7 +40,7 @@ Game 保留 Xbox、Minecraft、Forza 等游戏服务。微软通用登录、Micr
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list,Microsoft,"update-interval=86400"
 ```
 
-[Raw 订阅](https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list)与[逐条粘贴版](snippets/Microsoft.txt)二选一。保留上游 Xbox 等条目和 OneDrive 进程规则。客户端每天检查本仓库，仓库采用手动快照。详见[来源、优先级和许可](docs/Microsoft.md)。
+[Raw 订阅](https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list)与[逐条粘贴版](snippets/Microsoft.txt)二选一。保留上游 Xbox 等条目和 OneDrive 进程规则。仓库每天校验上游并同步，示例中的客户端每天检查本仓库。详见[来源、优先级和许可](docs/Microsoft.md)。
 
 ## 在 Surge 中使用
 
@@ -67,7 +67,9 @@ RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/AI
 
 ## 自动更新
 
-每天台北时间 **06:23** 在 GitHub 依次检查 Meta、Claude 和 AI 上游，自动补充符合条件的缺项、去重并提交；支持手动触发。详见 [自动更新规则与失败处理](docs/Automation.md)，最新来源哈希及待复核项见 [Meta 报告](docs/meta-sync.json)、[Claude 报告](docs/claude-sync.json)和 [AI 报告](docs/ai-build.json)。AI 每次更新都会排除 Meta 和 Claude 专属条目；源快照保留上游原文用于审计。
+每天北京时间 **06:23** 由 GitHub Actions 检查 Meta、Claude、AI、Game 和 Microsoft。也可以[手动运行](https://github.com/lingchenfs1/surge-rules/actions/workflows/update-meta.yml)。详见 [自动更新规则与失败处理](docs/Automation.md)，最新来源哈希及待复核项见 [Meta 报告](docs/meta-sync.json)、[Claude 报告](docs/claude-sync.json)和 [AI 报告](docs/ai-build.json)。AI 每次更新都会排除 Meta 和 Claude 专属条目；源快照保留上游原文用于审计。
+
+Game 只自动补充两个来源共同收录且通过筛选的游戏域名。三组直连例外继续手动维护。Microsoft 保留上游格式，校验变化后同步。两组规则与对应粘贴版一起更新。详见 [Game 报告](docs/game-sync.json)和 [Microsoft 报告](docs/microsoft-sync.json)。本地文件引用和粘贴版不会自动拉取远程变化。
 
 ## 维护约定
 

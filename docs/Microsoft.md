@@ -16,7 +16,7 @@ RULE-SET,/path/to/surge-rules/rules/Microsoft.list,Microsoft
 
 ## 匹配范围和顺序
 
-保留 1 条精确域名、663 条域名后缀、4 条关键词、3 条 User-Agent 和 2 条 OneDrive 进程规则。覆盖账号、办公、存储、系统更新和开发服务等，也包含游戏和共享 CDN。关键词可能命中第三方域名。示例沿用原匹配参数。
+保留精确域名、域名后缀、关键词、User-Agent 和 OneDrive 进程规则。分类数量见[同步报告](microsoft-sync.json)。覆盖账号、办公、存储、系统更新和开发服务等，也包含游戏和共享 CDN。关键词可能命中第三方域名。示例沿用原匹配参数。
 
 1. 先放局域网和已有的直连例外。需要保留 Azure 中国直连时，将 `DOMAIN-SUFFIX,azure.cn,DIRECT` 放在本订阅之前。
 2. 放游戏直连、下载例外和 Game，再放 Microsoft。两份清单都覆盖 Xbox、Minecraft 等服务，靠前者优先。若希望 Copilot 沿用 AI 策略，也要把对应 AI 规则放在 Microsoft 前。
@@ -25,6 +25,6 @@ RULE-SET,/path/to/surge-rules/rules/Microsoft.list,Microsoft
 
 ## 来源与维护
 
-2026-12-20 手动同步 [blackmatrix7/ios_rule_script 固定版本](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Microsoft/Microsoft.list)，上游文件标注更新时间为 2025-12-08。原文件逐字节保留，逐条版于同步日为每条规则追加 Microsoft 策略。两份文件遵循[上游 GPL v2 许可](../licenses/blackmatrix7-GPL-2.0.txt)。不提供可用性保证。
+首版取自 [blackmatrix7/ios_rule_script 固定版本](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Microsoft/Microsoft.list)。此后每日检查上游 master，校验通过后按原始字节同步并生成逐条版。使用[上游 GPL v2 许可](../licenses/blackmatrix7-GPL-2.0.txt)。
 
-SHA-256 为 `a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14`。远程示例中的客户端每 86400 秒检查仓库版本，未加入每日上游同步。更新时复核新增域名、关键词和进程，更新两种格式、版本、计数及摘要，再运行测试和 Surge 离线检查。
+当前版本 SHA-256、来源和条数见[同步报告](microsoft-sync.json)。普通域名自动跟随上游，其他类型的变化和大批量修改须复核。详见[更新策略](Automation.md)。示例中的客户端每 86400 秒检查仓库版本。

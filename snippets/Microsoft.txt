@@ -1,4 +1,4 @@
-# Adapted 2026-12-20 from blackmatrix7 Microsoft.list. Added Microsoft policy.
+# Adapted from blackmatrix7 Microsoft.list. Added Microsoft policy.
 # GPL v2 | See docs/Microsoft.md and licenses/blackmatrix7-GPL-2.0.txt
 DOMAIN,vsmarketplacebadge.apphb.com,Microsoft
 DOMAIN-SUFFIX,1drv.ms,Microsoft

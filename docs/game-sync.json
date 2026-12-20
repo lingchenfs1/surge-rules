@@ -1,0 +1,15 @@
+{
+  "v2fly": {
+    "source": "https://codeload.github.com/v2fly/domain-list-community/zip/refs/heads/master",
+    "lists": 45,
+    "selected_files_sha256": "c7e888572a107f9dbe2d6a9a3955c4c95c2a289017d53bc43f73f9660baf570b",
+    "domains": 796
+  },
+  "blackmatrix7": {
+    "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Game/Game.list",
+    "sha256": "63ed1092c588beb377cad51b574c921ca113a880752b6c0b8c96b9ecc7f13366",
+    "domains": 550
+  },
+  "rule_count": 302,
+  "sha256": "e6995cde659ae30fab32aceaa073a43b8face754a301fc6749e53cac130d4992"
+}

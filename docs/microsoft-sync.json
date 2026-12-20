@@ -1,0 +1,12 @@
+{
+  "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Microsoft/Microsoft.list",
+  "sha256": "a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14",
+  "rule_count": 673,
+  "counts": {
+    "DOMAIN": 1,
+    "DOMAIN-KEYWORD": 4,
+    "DOMAIN-SUFFIX": 663,
+    "PROCESS-NAME": 2,
+    "USER-AGENT": 3
+  }
+}

@@ -1,4 +1,4 @@
-name: Update AI Meta and Claude rules
+name: Update Meta, Claude, AI, Game and Microsoft rules
 on:
   schedule:
     - cron: '23 22 * * *'
@@ -38,4 +38,34 @@ jobs:
             exit 0
           fi
           git commit -m 'chore: sync AI Meta and Claude upstream rules'
+          git push origin HEAD:main
+
+  game-microsoft:
+    # Check out main again after the first job's possible push. Each job can publish independently.
+    needs: update
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: main
+      - name: Sync Game and Microsoft
+        run: python3 scripts/update_game_microsoft.py
+      - name: Verify generated rules and privacy
+        run: |
+          python3 -m unittest discover -s tests -v
+          python3 scripts/check_privacy.py
+      - name: Publish Game and Microsoft changes
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add rules/Game.list snippets/Games.txt docs/game-sync.json
+          git add rules/Microsoft.list snippets/Microsoft.txt docs/microsoft-sync.json
+          git diff --cached --check
+          if git diff --cached --quiet; then
+            echo 'Game and Microsoft are up to date.'
+            exit 0
+          fi
+          git commit -m 'chore: sync Game and Microsoft rules'
           git push origin HEAD:main
