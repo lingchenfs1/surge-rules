@@ -8,8 +8,14 @@
   "blackmatrix7": {
     "source": "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/master/rule/Surge/Game/Game.list",
     "sha256": "63ed1092c588beb377cad51b574c921ca113a880752b6c0b8c96b9ecc7f13366",
+    "upstream_updated": "2026-10-26 04:14:56",
     "domains": 550
   },
+  "matching_source_rules": 436,
   "rule_count": 302,
+  "counts": {
+    "DOMAIN": 65,
+    "DOMAIN-SUFFIX": 237
+  },
   "sha256": "e6995cde659ae30fab32aceaa073a43b8face754a301fc6749e53cac130d4992"
 }
