@@ -12,30 +12,20 @@
 | [GameDirect](rules/GameDirect.list) | 国服、Steam 国内 CDN 和 NVIDIA 驱动下载 | 28 | 手动复核 |
 | [SteamDownload](rules/SteamDownload.list) | Steam 内容分发和部分更新 | 4 | 手动复核 |
 | [NintendoDownload](rules/NintendoDownload.list) | 任天堂指定 CDN 主机（可选） | 1 | 手动复核 |
-| [Steam](rules/Steam.list) | Steam 登录、商店、社区和 Valve 服务 | 23 | 手动复核 |
-| [Nintendo](rules/Nintendo.list) | Nintendo 账号、商店及网络服务 | 10 | 手动复核 |
-| [Xbox](rules/Xbox.list) | Xbox、Game Pass 和 Minecraft | 13 | 手动复核 |
-| [PlayStation](rules/PlayStation.list) | PlayStation 商店及 PSN | 4 | 手动复核 |
-| [GeForceNow](rules/GeForceNow.list) | GeForce NOW 和 NVIDIA GRID | 2 | 手动复核 |
-| [GamePlatforms](rules/GamePlatforms.list) | Epic、EA、Ubisoft、暴雪和 Riot | 41 | 手动复核 |
+| [Game](rules/Game.list) | 海外游戏平台、主机、国际服、游戏服务及模组 | 302 | 手动复核 |
 
 ## 游戏分流
 
-以下示例放在 `[Rule]` 内，按顺序匹配。先处理局域网直连，再放游戏规则，随后放整机代理、Microsoft、Global 和 FINAL。已有整机例外需要优先时请单独保留。替换策略名后使用，带空格的策略名保留引号。
+[Game 订阅](https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Game.list)统一使用已有的 `🎮 UDP` 策略组。若已有名为 `Game` 的策略组，可替换最后一行的策略名。将以下内容按顺序放在 `[Rule]` 的局域网直连之后、整机代理及 Microsoft、Global、FINAL 之前。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GameDirect.list,DIRECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/SteamDownload.list,DIRECT,extended-matching
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/NintendoDownload.list,DIRECT,extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Steam.list,Steam,extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Nintendo.list,"🎮 UDP",extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Xbox.list,Xbox,extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/PlayStation.list,Playstation,extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GeForceNow.list,"🎮 UDP",extended-matching
-RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/GamePlatforms.list,"🎮 UDP",extended-matching
+RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Game.list,"🎮 UDP",extended-matching
 ```
 
-[订阅配置](snippets/Games-subscriptions.txt)和[逐条粘贴版](snippets/Games.txt)二选一。下载默认直连，可分别换成下载策略。SteamDownload 包括境外 CDN，NintendoDownload 仅匹配一个主机。纯 IP 联机和 P2P 需要另行按设备或进程分流。详见[迁移步骤、验证示例及来源](docs/Games.md)。游戏规则由人工维护，未加入每日自动同步。
+[订阅版](snippets/Games-subscriptions.txt)和[逐条版](snippets/Games.txt)二选一。原有六个代理列表保留旧地址，新条目只加入 Game。迁移时移除旧引用，保留三条直连例外。其他平台的下载可能随 Game 走代理。纯 IP 对局需要本地兜底。详见[平台范围、迁移和来源](docs/Games.md)。
 
 ## 在 Surge 中使用
 

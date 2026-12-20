@@ -41,3 +41,21 @@ class GamesTest(unittest.TestCase):
         for host in ["steamdb.info", "login.live.com", "www.nvidia.com", "akamaihd.net",
                      "store.steampowered.com.example.org", "notsteamcontent.com"]:
             self.assertIsNone(first(host), host)
+
+    def test_unified_proxy(self):
+        subscriptions = entries("snippets/Games-subscriptions.txt")
+        self.assertEqual([s.split(",")[1].split("/")[-1] for s in subscriptions],
+                         ["GameDirect.list", "SteamDownload.list", "NintendoDownload.list", "Game.list"])
+        self.assertEqual([s.split(",")[2] for s in subscriptions], ["DIRECT"] * 3 + ['"🎮 UDP"'])
+        game = set(entries("rules/Game.list"))
+        for name in ("Steam", "Nintendo", "Xbox", "PlayStation", "GeForceNow", "GamePlatforms"):
+            self.assertFalse(set(entries(f"rules/{name}.list")) - game)
+        for row in game:
+            kind, domain = row.split(",")
+            self.assertNotIn(domain, {"amazonaws.com", "akamaized.net", "akamaihd.net",
+                                      "blob.core.windows.net", "cloudfront.net", "qq.com",
+                                      "mihoyo.com", "steamcontent.com", "live.com"})
+            self.assertFalse(domain.endswith(".cn"))
+            labels = domain.split(".")
+            for i in range(1, len(labels)):
+                self.assertNotIn("DOMAIN-SUFFIX," + ".".join(labels[i:]), game)
