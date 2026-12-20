@@ -2,6 +2,8 @@
 
 个人 Surge 分流规则仓库，按服务分类维护。
 
+> 仓库为私有时，以下 Raw 示例无法匿名下载。请使用已同步的本地文件或逐条粘贴版，详见 [Microsoft 本地引用](docs/Microsoft.md#本地引用)。
+
 ## 当前规则
 
 | 规则 | 内容 | 条数 | 更新方式 |
@@ -32,7 +34,7 @@ Game 保留 Xbox、Minecraft、Forza 等游戏服务。微软通用登录、Micr
 
 ## Microsoft 分流
 
-使用现有的 `Microsoft` 策略组。在 `[Rule]` 中用下列一行替换原 Microsoft 订阅，放在已有直连例外、Game 和需要优先的 AI 规则之后，整机兜底及 Global 之前。
+使用现有的 `Microsoft` 策略组。确认 Raw 地址可访问后，在 `[Rule]` 中用下列一行替换原 Microsoft 订阅，放在已有直连例外、Game 和需要优先的 AI 规则之后，整机兜底及 Global 之前。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list,Microsoft,"update-interval=86400"

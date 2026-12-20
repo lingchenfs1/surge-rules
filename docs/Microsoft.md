@@ -1,9 +1,17 @@
 # Microsoft 分流
 
-[原始订阅](../rules/Microsoft.list)与[逐条粘贴版](../snippets/Microsoft.txt)二选一。先确认已有 Microsoft 策略组，在 Surge 的 `[Rule]` 中替换原 Microsoft 订阅。
+[原始订阅](../rules/Microsoft.list)与[逐条粘贴版](../snippets/Microsoft.txt)二选一。以下远程示例需要能访问 Raw 地址。私有仓库请使用本地引用或逐条版。先确认已有 Microsoft 策略组，在 Surge 的 `[Rule]` 中替换原 Microsoft 订阅。
 
 ```ini
 RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Microsoft.list,Microsoft,"update-interval=86400"
+```
+
+## 本地引用
+
+在 Mac 上同步仓库后，将下面的示例路径替换为本地仓库中该文件的绝对路径。后续从仓库拉取更新后，重新载入 Surge 配置。不要将 GitHub 令牌写入订阅地址。
+
+```ini
+RULE-SET,/path/to/surge-rules/rules/Microsoft.list,Microsoft
 ```
 
 ## 匹配范围和顺序
@@ -19,4 +27,4 @@ RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Mi
 
 2026-12-20 手动同步 [blackmatrix7/ios_rule_script 固定版本](https://github.com/blackmatrix7/ios_rule_script/blob/0b6897dc17e0c513d25449c935a9694818e32f0c/rule/Surge/Microsoft/Microsoft.list)，上游文件标注更新时间为 2025-12-08。原文件逐字节保留，逐条版于同步日为每条规则追加 Microsoft 策略。两份文件遵循[上游 GPL v2 许可](../licenses/blackmatrix7-GPL-2.0.txt)。不提供可用性保证。
 
-SHA-256 为 `a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14`。客户端每 86400 秒检查仓库版本，未加入每日上游同步。更新时复核新增域名、关键词和进程，更新两种格式、版本、计数及摘要，再运行测试和 Surge 离线检查。
+SHA-256 为 `a2854b28dc9f903a64933c74fff5b50166e9bbebc70fdfce18c592f75793ff14`。远程示例中的客户端每 86400 秒检查仓库版本，未加入每日上游同步。更新时复核新增域名、关键词和进程，更新两种格式、版本、计数及摘要，再运行测试和 Surge 离线检查。
