@@ -18,7 +18,7 @@ GitHub Actions 每天 UTC 22:23（次日 Asia/Taipei 06:23）执行，也可以�
 
 Meta 同步完成后，先通过 scripts/update_claude.py 同步5份Claude清单并生成专属/可选共享规则，再通过 scripts/update_ai.py 同步10份AI清单（含 Cursor、Windsurf 专项源）、增量去重、移除 Meta 和 Claude 专属条目并运行隐私扫描。AI 抓取及构建在临时目录完成，失败不覆盖发布文件；该任务任一步失败均不推送。新域名可自动补充，新关键词/IP/ASN/URL 正则待人工复核。详见 [AI 规则说明](AI.md)。
 
-订阅地址保持不变。工作流仅使用 GitHub 提供的临时 GITHUB_TOKEN，权限为本仓库 contents:write，无需保存个人令牌。checkout 固定到提交 SHA；上游仅作为数据解析，绝不执行。
+订阅地址保持不变。工作流仅使用 GitHub 提供的临时 GITHUB_TOKEN，权限为本仓库 contents:write，无需保存个人令牌。actions/checkout v7.0.1 固定到提交 SHA；上游仅作为数据解析，绝不执行。
 
 ## Game 与 Microsoft 发布方式
 
@@ -28,7 +28,7 @@ Meta 同步完成后，先通过 scripts/update_claude.py 同步5份Claude清单
 - [配置](../config/game-update.json)记录选取的清单、保护域名、增量上限和初次筛选时未纳入的交集域名。首次启用时不批量导入旧候选。后续新增跳过国内标记、.cn、现有直连例外、指定共享域和 Microsoft 清单覆盖的域名。不会放宽现有精确主机。只维护 Game 主表，三份直连规则及旧兼容表保持手动维护。
 - Microsoft 校验 [blackmatrix7 Microsoft](https://github.com/blackmatrix7/ios_rule_script/blob/master/rule/Surge/Microsoft/Microsoft.list) 原始清单的文件头、数量、重复项及变化类型。普通域名可新增或移除。关键词、进程、User-Agent、单标签后缀等变化须人工复核。
 - 如果源文件损坏、下载失败、Game 单次新增超过 25 条，或 Microsoft 单次增删合计超过 25 条，第二个任务停止，不推送这两组的部分结果。检查失败步骤和上游差异后，可在 Actions 中重试。不会自动发布未确认的新规则类型。
-- [Game 报告](game-sync.json)与 [Microsoft 报告](microsoft-sync.json)记录来源、条数和内容摘要。Game 的 v2fly 摘要只涵盖选中的文件，避免无关更新导致提交。
+- [Game 报告](game-sync.json)与 [Microsoft 报告](microsoft-sync.json)记录来源、条数和内容摘要。`upstream_updated` 取自 blackmatrix7 文件头，`matching_source_rules` 统计两份游戏来源在筛选前相同的域名规则条数。Game 的 v2fly 摘要只涵盖选中的文件，避免无关更新导致提交。
 
 ## 验证与范围
 

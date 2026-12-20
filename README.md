@@ -69,7 +69,7 @@ RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/AI
 
 每天北京时间 **06:23** 由 GitHub Actions 检查 Meta、Claude、AI、Game 和 Microsoft。也可以[手动运行](https://github.com/lingchenfs1/surge-rules/actions/workflows/update-meta.yml)。详见 [自动更新规则与失败处理](docs/Automation.md)，最新来源哈希及待复核项见 [Meta 报告](docs/meta-sync.json)、[Claude 报告](docs/claude-sync.json)和 [AI 报告](docs/ai-build.json)。AI 每次更新都会排除 Meta 和 Claude 专属条目；源快照保留上游原文用于审计。
 
-Game 只自动补充两个来源共同收录且通过筛选的游戏域名。三组直连例外继续手动维护。Microsoft 保留上游格式，校验变化后同步。两组规则与对应粘贴版一起更新。详见 [Game 报告](docs/game-sync.json)和 [Microsoft 报告](docs/microsoft-sync.json)。本地文件引用和粘贴版不会自动拉取远程变化。
+Game 只自动补充两个来源共同收录且通过筛选的游戏域名。三组直连例外继续手动维护。Microsoft 保留上游格式，校验变化后同步。两组规则与对应粘贴版一起更新。报告列出规则分类数量和上游文件标注的更新时间。详见 [Game 报告](docs/game-sync.json)和 [Microsoft 报告](docs/microsoft-sync.json)。本地文件引用和粘贴版不会自动拉取远程变化。
 
 ## 维护约定
 

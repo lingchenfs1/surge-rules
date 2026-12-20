@@ -46,6 +46,12 @@ def validate_surge(text, name):
     return rows
 
 
+def upstream_date(text):
+    # Report the upstream's own timestamp, never the time of the workflow run.
+    match = re.search(r'^# UPDATED: (\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2})$', text, re.M)
+    return match[1] if match else None
+
+
 def microsoft(data, previous):
     text = data.decode('utf-8')
     rows = validate_surge(text, 'Microsoft')
@@ -70,7 +76,7 @@ def microsoft(data, previous):
                '# GPL v2 | See docs/Microsoft.md and licenses/blackmatrix7-GPL-2.0.txt\n'
                + ''.join(row + ',Microsoft\n' for row in rows))
     report = {'source': URLS['Microsoft'], 'sha256': sha(data), 'rule_count': len(rows),
-              'counts': dict(sorted(counts.items()))}
+              'counts': dict(sorted(counts.items())), 'upstream_updated': upstream_date(text)}
     return text, snippet, report
 
 
@@ -106,7 +112,8 @@ def game_sources(archive, surge, names):
     report = {
         'v2fly': {'source': URLS['v2fly'], 'lists': len(names),
                   'selected_files_sha256': digest.hexdigest(), 'domains': len(accepted)},
-        'blackmatrix7': {'source': URLS['Game'], 'sha256': sha(surge), 'domains': len(other)},
+        'blackmatrix7': {'source': URLS['Game'], 'sha256': sha(surge),
+                         'upstream_updated': upstream_date(text), 'domains': len(other)},
     }
     return accepted, other, domestic, report
 
@@ -149,7 +156,9 @@ def build(root, sources):
         if '# Automated additions' not in game.splitlines():
             game = game.rstrip() + '\n\n# Automated additions\n'
         game = game.rstrip() + '\n' + ''.join(','.join(r) + '\n' for r in sorted(added))
+    game_report['matching_source_rules'] = len(first & second)
     game_report['rule_count'] = len(entries(game))
+    game_report['counts'] = dict(sorted(Counter(row.split(',')[0] for row in entries(game)).items()))
     game_report['sha256'] = sha(game.encode())
     rendered = []
     for name, text in {**direct, 'Game': game}.items():

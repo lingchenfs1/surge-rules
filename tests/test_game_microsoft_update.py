@@ -78,6 +78,9 @@ class GameSyncTest(unittest.TestCase):
             sources = {'Microsoft': (temp / 'rules/Microsoft.list').read_bytes(),
                        'Game': game.encode(), 'v2fly': archive.getvalue()}
             outputs = sync.build(temp, sources)
+            report = json.loads(outputs['docs/game-sync.json'])
+            self.assertEqual(report['matching_source_rules'], 4)
+            self.assertEqual(sum(report['counts'].values()), report['rule_count'])
             previous = (temp / 'rules/Game.list').read_text()
             self.assertEqual(set(sync.entries(outputs['rules/Game.list'])) - set(sync.entries(previous)),
                              {'DOMAIN-SUFFIX,game0.example'})
@@ -89,6 +92,10 @@ class GameSyncTest(unittest.TestCase):
 class MicrosoftSyncTest(unittest.TestCase):
     def setUp(self):
         self.source = (ROOT / 'rules/Microsoft.list').read_text()
+
+    def test_upstream_timestamp(self):
+        self.assertEqual(sync.upstream_date('# UPDATED: 2026-12-20 06:23:00\n'), '2026-12-20 06:23:00')
+        self.assertIsNone(sync.upstream_date('# UPDATED: invalid'))
 
     def test_exact_sync_and_added_domain(self):
         import re
