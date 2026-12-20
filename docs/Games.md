@@ -12,10 +12,16 @@
 ## 从整机分流迁移
 
 1. 备份配置。保留已有安全限制，将本地网络直连例外放在游戏设备规则之前。
-2. 按示例顺序插入游戏规则，放在游戏设备的 MAC、源地址、设备名兜底和 Microsoft、Global 等综合规则之前。其他设备若必须固定出口，将它们的例外保留在前面。
+2. 按示例顺序插入游戏规则。随后放置 Microsoft，再放游戏设备的 MAC、源地址、设备名兜底，最后放 Global 等综合规则。其他设备若必须固定出口，将它们的例外保留在前面。
 3. 移除旧的 `DOMAIN-KEYWORD,steam`。把旧组合规则中的 `nvidia.com`、`nvidiagrid.net` 域名条件移出，保留设备条件。保留其他服务需要的规则。GeForceNow 仅覆盖两个专用域，通用 NVIDIA 登录可能走其他线路。
 4. 将纯 IP 兜底限定在游戏设备，或在本机按实际游戏进程配置。整机规则也会接管未识别的下载和普通浏览。域名订阅无法保证对局、语音和 P2P 共用同一出口。避免全网按 UDP 端口强制转发。
 5. 校验并重载后，在请求查看器按设备查看登录、下载和实际对局，分别确认命中规则和最终节点。出现下载慢或连接失败时，可单独更换下载策略。回退时恢复备份。
+
+## 微软服务的匹配顺序
+
+Game 仅收录微软旗下游戏相关域名。Xbox、Game Pass、Minecraft、Bethesda 和 Forza 保留。Steam 与 Forza 使用的三个 Azure 存储主机及一个 Steam CDN 主机只按完整主机名匹配。其他 Azure 存储、微软账号、Office、Teams、OneDrive 和系统更新不由 Game 接管。
+
+若希望游戏设备上的微软通用服务也沿用 Microsoft 策略，建议依次放置直连例外、Game、Microsoft、游戏设备整机兜底。Microsoft 清单可能包含 Xbox 和 Minecraft，放在 Game 前会优先接管这些游戏。整机规则若排在 Microsoft 前，微软登录等请求仍可能被整机规则送入游戏线路。其他更早的服务规则同样优先。
 
 ## 命中示例
 
@@ -38,7 +44,7 @@
 | www.gog.com | Game | 🎮 UDP |
 | epicgames-download1.akamaized.net | Game | 🎮 UDP |
 
-GameDirect 只选取部分国内服务和下载域，包含全球 NVIDIA 下载子域。SteamDownload 会匹配整个 steamcontent.com。若只希望国内 Steam CDN 直连，保留 GameDirect，并将 SteamDownload 改为游戏代理策略。任天堂下载只对列出的主机生效，未验证 Switch 2 所有下载入口。部分平台 API、网页和更新共用域名。Xbox 共享微软账号登录仍沿用 Microsoft 策略。第三方共享云域、未识别的 CDN 与 IP 不做泛匹配。
+GameDirect 只选取部分国内服务和下载域，包含全球 NVIDIA 下载子域。SteamDownload 会匹配整个 steamcontent.com。若只希望国内 Steam CDN 直连，保留 GameDirect，并将 SteamDownload 改为游戏代理策略。任天堂下载只对列出的主机生效，未验证 Switch 2 所有下载入口。部分平台 API、网页和更新共用域名。第三方共享云域、未识别的 CDN 与 IP 不做泛匹配。
 
 ## 来源与维护
 

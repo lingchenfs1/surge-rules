@@ -27,6 +27,8 @@ RULE-SET,https://raw.githubusercontent.com/lingchenfs1/surge-rules/main/rules/Ga
 
 [订阅版](snippets/Games-subscriptions.txt)和[逐条版](snippets/Games.txt)二选一。原有六个代理列表保留旧地址，新条目只加入 Game。迁移时移除旧引用，保留三条直连例外。其他平台的下载可能随 Game 走代理。纯 IP 对局需要本地兜底。详见[平台范围、迁移和来源](docs/Games.md)。
 
+Game 保留 Xbox、Minecraft、Forza 等游戏服务。微软通用登录、Microsoft 365、OneDrive、Azure 和 Windows 更新交给后续规则处理。使用整机代理时请核对[微软服务的匹配顺序](docs/Games.md#微软服务的匹配顺序)。
+
 ## 在 Surge 中使用
 
 在已有配置的 `[Rule]` 段添加以下规则，将 `META`、`CLAUDE` 和 `AI` 分别替换为已有策略组或节点名称：

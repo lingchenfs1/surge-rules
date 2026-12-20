@@ -59,3 +59,27 @@ class GamesTest(unittest.TestCase):
             labels = domain.split(".")
             for i in range(1, len(labels)):
                 self.assertNotIn("DOMAIN-SUFFIX," + ".".join(labels[i:]), game)
+
+    def test_microsoft_non_game_services(self):
+        shared = {
+            "microsoft.com", "microsoftonline.com", "microsoft365.com", "live.com",
+            "office.com", "office.net", "office365.com", "outlook.com", "hotmail.com",
+            "sharepoint.com", "onedrive.com", "1drv.com", "1drv.ms", "skype.com",
+            "windows.com", "windows.net", "windowsupdate.com", "azure.com",
+            "azure.net", "azureedge.net", "bing.com", "msn.com", "aka.ms",
+            "visualstudio.com", "github.com", "edgesuite.net",
+        }
+        game_hosts = {
+            "steamcloudsweden.blob.core.windows.net",
+            "steamugcquincy.blob.core.windows.net",
+            "prodforza.blob.core.windows.net",
+            "steamcommunity-a.akamaihd.net.edgesuite.net",
+        }
+        for row in entries("rules/Game.list"):
+            kind, host = row.lower().split(",")
+            if host in game_hosts:
+                self.assertEqual(kind, "domain", host)
+                continue
+            for root in shared:
+                self.assertFalse(host == root or host.endswith("." + root)
+                                 or (kind == "domain-suffix" and root.endswith("." + host)), row)
