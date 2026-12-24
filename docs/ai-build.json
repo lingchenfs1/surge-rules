@@ -236,7 +236,8 @@
     {
       "rule": "DOMAIN,geminiweb-pa.clients6.google.com",
       "sources": [
-        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list"
+        "https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/AI.list",
+        "https://ruleset.skk.moe/List/non_ip/ai.conf"
       ]
     },
     {

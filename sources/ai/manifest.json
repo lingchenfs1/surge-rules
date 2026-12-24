@@ -4,8 +4,8 @@
     {
       "id": 0,
       "url": "https://ruleset.skk.moe/List/non_ip/ai.conf",
-      "lines": 60,
-      "sha256": "cecfa96f2a39520713944b1779abeb576168547297087bc589b8c36c3b120c89",
+      "lines": 61,
+      "sha256": "0a9e0ca7dba5142ca9027a18b4f8dcada585605d218196bd28d7ac895a9f83a8",
       "file": "00.list",
       "extended_matching": false
     },
